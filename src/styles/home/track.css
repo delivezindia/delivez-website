@@ -1,0 +1,9 @@
+/* track */
+.hx-track{background:#111;color:#fff;padding:34px 0!important}
+.hx-tr{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:center}
+.hx-tr h3{font-family:var(--display);font-size:clamp(26px,3vw,38px);margin:0}.hx-tr h3 em{font-style:normal;color:#FFD400}
+.hx-tr form{display:flex;gap:10px}.hx-tr input{flex:1;min-width:0;font:inherit;font-size:16px;border:0;border-radius:999px;padding:14px 18px}
+.hx-tl{display:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.hx-tl.on{display:grid}
+.hx-tl div{font-size:12.5px;color:#9A9A95;border-top:3px solid #333;padding-top:8px}
+.hx-tl div.d{color:#fff;border-color:#FFD400}.hx-tl div.c{color:#FFD400;border-color:#E8130F}

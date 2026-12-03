@@ -1,0 +1,8 @@
+/* flow */
+.hx-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative}
+.hx-st{background:var(--hx-card);border:1px solid var(--hx-line);border-radius:18px;padding:18px;transition:border-color .3s,transform .3s}
+.hx-st.on{border-color:var(--red);transform:translateY(-4px);box-shadow:0 20px 36px -26px rgba(232,19,15,.6)}
+.hx-st .n{width:40px;height:40px;border-radius:12px;background:#FFF3B0;display:grid;place-items:center;font-size:20px}
+.hx-st.on .n{background:var(--red)}
+.hx-st b{display:block;margin-top:12px;color:var(--text)}.hx-st small{display:block;color:var(--hx-mut);margin-top:4px;font-size:13.5px}
+.hx-pbar{height:6px;border-radius:3px;background:var(--hx-line);margin-top:18px;overflow:hidden}.hx-pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--yellow));width:20%;transition:width .6s}

@@ -1,0 +1,12 @@
+html body .svx{overflow-x:clip}
+@media (max-width:640px){
+ html body .svx .svx-w{padding:0 12px}
+ html body .svx .panel{padding:18px 16px 20px}
+ html body .svx .p-head{flex-wrap:wrap;align-items:flex-start;gap:12px;padding-right:0}
+ html body .svx .p-title{flex:1 1 100%;min-width:0}
+ html body .svx .p-title>div{min-width:0;flex:1}
+ html body .svx .p-title h3{overflow-wrap:anywhere}
+ html body .svx .p-cta{flex:0 0 auto;max-width:100%;white-space:normal}
+ html body .svx .cards{grid-auto-columns:minmax(min(222px,78vw),1fr)}
+ html body .svx-h .svx-k div{padding:8px 12px}
+}

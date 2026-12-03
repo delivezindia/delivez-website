@@ -1,0 +1,21 @@
+/* pains */
+.pn{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:18px}
+.pn-q{display:grid;gap:10px}
+.pn-q button{position:relative;overflow:hidden;text-align:left;font:inherit;cursor:pointer;display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:18px;border:1.5px solid var(--hx-line,#ECE8DF);background:var(--hx-card,#fff);color:var(--text,#111);transition:all .3s cubic-bezier(.2,.8,.2,1)}
+.pn-q button span{width:44px;height:44px;flex:none;border-radius:14px;background:#FFF3B0;display:grid;place-items:center;font-size:21px}
+.pn-q button b{font-size:15.5px;line-height:1.35}
+.pn-q button.on{border-color:#E8130F;transform:translateX(6px);box-shadow:0 18px 34px -26px rgba(232,19,15,.7)}
+.pn-q button.on span{background:#E8130F}
+.pn-q button i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#E8130F;transform:scaleX(0);transform-origin:left}
+.pn-q button.on i{animation:pnBar 5.5s linear forwards}.pn.man .pn-q button i{display:none}
+@keyframes pnBar{to{transform:scaleX(1)}}
+.pn-a{border-radius:26px;background:#111;color:#fff;padding:28px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px;min-height:340px}
+.pn-a::after{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(255,212,0,.35),transparent 65%)}
+.pn-a .k{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#FFD400}
+.pn-a h3{font-family:var(--display);font-size:clamp(26px,2.8vw,36px);line-height:1.02;margin:0}
+.pn-a ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pn-a li{display:flex;gap:12px;align-items:flex-start;background:#1B1B1B;border:1px solid #2A2A2A;border-radius:14px;padding:12px 14px;font-size:14.5px;color:#E4E4DF;animation:hzIn .45s cubic-bezier(.2,.8,.2,1) backwards}
+.pn-a li:nth-child(2){animation-delay:.08s}.pn-a li:nth-child(3){animation-delay:.16s}
+.pn-a li em{font-style:normal;width:26px;height:26px;flex:none;border-radius:8px;background:#FFD400;color:#111;display:grid;place-items:center;font-weight:900;font-size:13px}
+.pn-a a{margin-top:auto;align-self:flex-start;background:#FFD400;color:#111!important;font-weight:800;border-radius:999px;padding:12px 18px;text-decoration:none;position:relative;z-index:1}
+@keyframes hzIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}

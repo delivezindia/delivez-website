@@ -1,0 +1,25 @@
+/* ---------- Finder ---------- */
+.finder{background:var(--surface)}
+.fd{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.fd-q{display:grid;gap:22px}
+.fd-q h3{font-family:var(--display);font-weight:800;font-size:22px;margin:0 0 10px;display:flex;gap:10px;align-items:center}
+.fd-q h3 b{width:26px;height:26px;border-radius:50%;background:#000;color:var(--yellow);display:grid;place-items:center;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:14.5px;transition:border-color .15s,background .15s}
+.opt svg.i{width:18px;height:18px;color:var(--muted)}
+.opt:hover{border-color:var(--text)}
+.opt[aria-pressed="true"]{background:#000;color:#fff;border-color:#000}
+.opt[aria-pressed="true"] svg.i{color:var(--yellow)}
+.fd-r{position:sticky;top:calc(var(--hdr) + 20px);background:#000;color:#fff;border-radius:18px;padding:26px;overflow:hidden}
+.fd-r::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;border:36px solid var(--yellow);opacity:.14}
+.fd-r .k{font-size:13px;color:#A5A5A0;font-weight:600}
+.fd-r .bw{font-family:var(--display);font-style:italic;font-weight:900;font-size:48px;line-height:.9;margin:6px 0 14px}
+.fd-r .bw span{color:var(--yellow)}
+.fd-r h4{font-family:var(--display);font-weight:800;font-size:28px;margin:0 0 6px;line-height:1}
+.fd-r p{color:#CFCFCB;margin:0 0 16px}
+.fd-r .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.fd-r .meta span{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;background:#1C1C1C;border:1px solid #2E2E2E;padding:6px 10px;border-radius:999px}
+.fd-r .meta svg.i{width:15px;height:15px;color:var(--yellow)}
+.fd-r .acts{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.fd-r .btn-o{border:1.5px solid #444;color:#fff}.fd-r .btn-o:hover{border-color:#fff}
+.fd-r.pop{animation:rise .35s ease both}

@@ -1,0 +1,8 @@
+/* nav fit: 5 brands */
+nav.main{gap:0;margin-left:8px}
+.nav-btn{padding:10px 9px}
+.nav-btn .wm{font-size:17px}
+nav.main a.nav-btn[href="#track"]{display:none}
+@media (max-width:1360px){.nav-btn .wm{font-size:15.5px}.nav-btn{padding:9px 7px}}
+@media (max-width:1380px){.bar-right .city{display:none}}
+@media (max-width:1200px){.nav-btn .wm{font-size:14.5px}}

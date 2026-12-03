@@ -1,0 +1,18 @@
+/* network builder */
+.nb-t{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.nb-t button{font:inherit;cursor:pointer;text-align:left;border-radius:18px;padding:14px;min-height:110px;display:flex;flex-direction:column;gap:10px;justify-content:space-between;background:var(--hx-card,#fff);border:1.5px solid var(--hx-line,#ECE8DF);color:var(--text,#111);font-weight:800;font-size:13.5px;transition:all .3s cubic-bezier(.2,.8,.2,1);position:relative}
+.nb-t button span{font-size:24px}
+.nb-t button.on{background:#111;border-color:#111;color:#FFD400;transform:translateY(-4px);box-shadow:0 20px 36px -26px rgba(0,0,0,.8)}
+.nb-t button.on::after{content:"✓";position:absolute;right:10px;top:10px;width:22px;height:22px;border-radius:50%;background:#FFD400;color:#111;display:grid;place-items:center;font-size:12px}
+.nb-s{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;margin-top:14px}
+.nb-sum{border-radius:22px;background:linear-gradient(140deg,#FFD400,#F2B100);padding:20px;color:#111}
+.nb-sum .k{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.nb-sum b.n{display:block;font-family:var(--display);font-size:44px;line-height:1;margin:8px 0}
+.nb-sum .ch{display:flex;flex-wrap:wrap;gap:6px}.nb-sum .ch span{background:rgba(255,255,255,.7);border-radius:999px;padding:5px 10px;font-size:12.5px;font-weight:800;animation:hzIn .3s}
+.nb-sum .bar{height:8px;border-radius:4px;background:rgba(0,0,0,.12);margin-top:14px;overflow:hidden}.nb-sum .bar i{display:block;height:100%;background:#111;transition:width .5s}
+.nb-f{padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+.hz-f{display:grid;gap:5px}.hz-f label{font-size:12px;font-weight:800;color:var(--hx-mut,#555)}
+.hz-f input,.hz-f select{font:inherit;font-size:15px;border:1.5px solid var(--hx-line,#E4E4E0);border-radius:12px;padding:11px 12px;background:var(--bg,#fff);color:var(--text,#111);min-width:0}
+.hz-f input:focus,.hz-f select:focus{outline:none;border-color:#E8130F}
+.hz-btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:13px 18px;background:#E8130F;color:#fff;cursor:pointer;transition:transform .2s}.hz-btn:hover{transform:translateY(-2px)}
+.hz-ok{grid-column:1/-1;font-size:14px;color:#17803A;font-weight:700;min-height:20px}

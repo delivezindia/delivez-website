@@ -1,0 +1,24 @@
+/* Delivez global alignment layer */
+main .wrap,#pg .wrap{max-width:1280px}
+main .dzx .container,.dzx .container{width:min(1280px,calc(100% - 48px))!important}
+main .ux-w{max-width:1280px;padding-left:24px;padding-right:24px}
+.seo-rel>div{max-width:1280px!important}
+main img,main video,main canvas,main iframe{max-width:100%}
+main img{height:auto}
+main table{max-width:100%}
+main [class*="grid"]>*,main [class*="cols"]>*,main [class*="split"]>*,main [class*="-row"]>*,main [class*="layout"]>*,main [class*="flow"]>*{min-width:0}
+main h1,main h2,main h3,main h4,main p,main li{overflow-wrap:break-word}
+main .sec-h{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:end;gap:28px}
+main .sec-h>p{justify-self:end;max-width:48ch;margin:0}
+main{overflow-x:clip}
+@media (max-width:900px){
+ main .sec-h{grid-template-columns:1fr;gap:12px}
+ main .sec-h>p{justify-self:start}
+ main .wrap,#pg .wrap,main .ux-w{padding-left:18px;padding-right:18px}
+}
+@media (max-width:700px){
+ main pre,main code{white-space:pre-wrap;word-break:break-word}
+ main .intro-badge,main .badge{left:14px!important;right:14px!important;width:auto!important;max-width:none!important}
+
+ main table{display:block;overflow-x:auto}
+}

@@ -1,0 +1,34 @@
+/* Home only: the services menu shown as an in-page section instead of an overlay */
+.svx{background:var(--surface,#F6F6F4);padding:64px 0 48px;position:relative}
+.svx-w{max-width:1480px;margin:0 auto;padding:0 16px}
+.svx-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin:0 0 22px;padding:0 8px}
+.svx-tag{display:inline-block;font-family:var(--display);font-weight:700;letter-spacing:1.4px;text-transform:uppercase;font-size:14px;color:var(--red,#D40511);margin-bottom:8px}
+.svx-h h2{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(34px,4.4vw,58px);line-height:1}
+.svx-h h2 span{color:#E0A800}
+.svx-h p{margin:10px 0 0;font-size:17.5px;line-height:1.55;color:var(--muted,#5E5E5A);max-width:62ch}
+.svx-h .svx-k{display:flex;gap:10px;flex-wrap:wrap}
+.svx-h .svx-k div{border-radius:16px;padding:10px 16px;background:#000;color:#fff;font-weight:800;font-size:15px;white-space:nowrap}
+.svx-h .svx-k b{display:block;font-family:var(--display);font-weight:800;font-size:28px;line-height:1;color:var(--yellow,#FFCC00)}
+.svx-g{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start;position:relative}
+.svx .rail{position:sticky;top:var(--svx-top,110px);border-radius:24px;max-height:calc(100vh - var(--svx-top,110px) - 16px);overflow:auto;z-index:5}
+.svx .rail .rs{font-size:14px}
+.svx .rb .wm{font-size:22px}
+.svx .rb small{display:block!important;font-size:13px}
+.svx .stack{overflow:visible!important;height:auto!important;padding:0!important;overscroll-behavior:auto}
+.svx .stack-end{height:24px!important}
+.svx .panel{margin-bottom:26px}
+.svx .panel:first-of-type{margin-top:0}
+.svx .p-head{padding-right:0}
+.svx .mres{position:fixed;z-index:60;overflow:auto;border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.25)}
+@media (max-width:1023px){
+ .svx{padding:44px 0 32px}
+ .svx-h{grid-template-columns:1fr}
+ .svx-g{grid-template-columns:1fr}
+ .svx .rail{top:calc(var(--svx-top,110px) - 8px);max-height:none;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:10px;border-radius:18px}
+ .svx .rail .rt,.svx .rail .rs,.svx .rail .rfoot{display:none}
+ .svx .rail .msearch{flex:0 0 220px;margin:0}
+ .svx .rb{flex:0 0 auto;padding:8px 12px}
+ .svx .rb small{display:none!important}
+ .svx .panel{position:relative!important;top:auto!important;transform:none!important;filter:none!important}
+ .svx .mres{left:12px!important;right:12px!important;width:auto!important}
+}

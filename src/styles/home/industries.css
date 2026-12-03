@@ -1,0 +1,4 @@
+/* industries */
+.hx-ind{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.hx-ind a{background:var(--hx-card);border:1px solid var(--hx-line);border-radius:18px;padding:18px 14px;text-decoration:none;color:var(--text);font-weight:800;font-size:14.5px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,border-color .2s}
+.hx-ind a:hover{transform:translateY(-4px);border-color:#F2B100}.hx-ind a span{font-size:28px}

@@ -1,0 +1,10 @@
+/* ---------- Ticker ---------- */
+.ticker{background:#000;border-top:1px solid #222;overflow:hidden;color:#CFCFCB;font-size:14px}
+.tk-track{display:flex;gap:44px;width:max-content;padding:12px 0;animation:marq 70s linear infinite}
+.ticker:hover .tk-track{animation-play-state:paused}
+.tk{display:flex;gap:8px;align-items:center;white-space:nowrap}
+.tk .wm{font-family:var(--display);font-style:italic;font-weight:800;color:#fff}
+.tk .wm span{color:var(--yellow)}
+.tk em{font-style:normal;color:#8A8A85}
+.tk svg.i{width:16px;height:16px;color:var(--yellow)}
+@keyframes marq{to{transform:translateX(-50%)}}

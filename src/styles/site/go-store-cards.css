@@ -1,0 +1,30 @@
+/* Delivez Go store-list cards */
+.cards:has(> .card.lc){grid-auto-columns:minmax(176px,1fr)}
+.card.lc .lh2 .w2{font-size:22px;white-space:nowrap}
+
+.card.lc{flex:1 1 0;min-width:180px;width:auto;display:flex;flex-direction:column;background:#fff;color:#161616;border-radius:14px;overflow:visible;border:1px solid #ECECE8;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.card.lc .lh2{position:relative;height:150px;border-radius:14px 14px 0 0;overflow:hidden;padding:14px 14px 0;color:#fff}
+.card.lc .lh2 .w1{font-family:var(--display);font-style:italic;font-weight:900;font-size:17px;line-height:1;letter-spacing:.3px}
+.card.lc .lh2 .w2{display:block;font-family:var(--display);font-style:italic;font-weight:900;font-size:25px;line-height:1;margin-top:1px}
+.card.lc .lh2 small{display:block;font-size:11.5px;font-weight:600;margin-top:6px;max-width:150px;line-height:1.3;color:#F2F2EF}
+.card.lc .lh2 .art{position:absolute;right:4px;bottom:2px;font-size:30px;line-height:1;letter-spacing:-4px;opacity:.95;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.card.lc .lh2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card.lc .lh2.hasimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 60%)}
+.card.lc .lh2.hasimg > *:not(img){position:relative;z-index:1}
+.card.lc .bad2{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;border:4px solid #fff;margin:-23px 0 0 14px;position:relative;z-index:2;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.card.lc .bad2 svg{width:20px;height:20px}
+.card.lc ul{list-style:none;margin:4px 0 0;padding:0 8px;flex:1}
+.card.lc li a{display:grid;grid-template-columns:18px 1fr 10px;gap:7px;align-items:center;padding:6px 5px;border-radius:8px;font-size:12px;font-weight:600;color:#262626}
+.card.lc li a:hover{background:#F6F6F4}
+.card.lc li a svg{width:15px;height:15px;color:#5E5E5A}
+.card.lc li a svg:last-child{width:11px;height:11px;color:#8A8A85}
+.card.lc .cta3{margin:8px 10px 12px;display:flex;justify-content:center;align-items:center;gap:6px;background:#FFD400;color:#000;border-radius:8px;padding:10px;font-weight:800;font-size:13.5px}
+.card.lc .cta3:hover{background:#F2B100}
+.card.lc .cta3 svg{width:14px;height:14px}
+.card.lc.feat{background:linear-gradient(180deg,#fff 0%,#FFF4EE 100%)}
+.card.lc.feat .fbody{padding:14px 10px 4px;display:grid;gap:4px;align-content:start}
+.card.lc.feat .fh{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:28px;line-height:1;color:#0A0A0A;padding:0 4px 8px}
+.card.lc.feat .cta3{margin:4px 0}
+.card.lc.feat .cta3.alt{background:#E8130F;color:#fff}
+.card.lc.feat .cta3.alt:hover{background:#B8030F}
+@media (min-width:1200px){.brands{grid-template-columns:repeat(5,1fr)}}

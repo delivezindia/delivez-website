@@ -1,0 +1,7 @@
+/* ---------- Why ---------- */
+.why{background:var(--surface)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:3px solid #000}
+.why-grid div{padding:22px 20px 6px 0}
+.why-grid svg.i{width:30px;height:30px;color:var(--red)}
+.why-grid h3{font-family:var(--display);font-weight:800;font-size:24px;margin:10px 0 4px}
+.why-grid p{margin:0;color:var(--muted);font-size:15px}

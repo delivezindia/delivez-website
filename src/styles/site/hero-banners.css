@@ -1,0 +1,13 @@
+/* bigger hero banners */
+.cs-hero{min-height:min(86vh,820px);display:flex;align-items:center}
+.cs-hero>.wrap{width:100%;padding-top:72px!important;padding-bottom:96px!important}
+.cs-hero .ddh-bg img{opacity:.7!important}
+.cs-hero .ddh-bg:after{background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.78) 38%,rgba(0,0,0,.28) 72%,rgba(0,0,0,.4))!important}
+.hx-hero .hero-art .plate{height:600px}.hx-hero .hero-art{min-height:580px}
+.hero{min-height:760px}
+@media(max-width:900px){.cs-hero{min-height:0}.cs-hero>.wrap{padding-top:40px!important;padding-bottom:56px!important}.hx-hero .hero-art .plate{height:360px}.hx-hero .hero-art{min-height:0}.hero{min-height:620px}}
+/* bigger text and icons */
+body{font-size:17.5px}
+.lede,.cs-hero .lede{font-size:20px!important;line-height:1.5}
+svg.i{width:24px;height:24px}
+main p,main li{font-size:max(1em,17px)}

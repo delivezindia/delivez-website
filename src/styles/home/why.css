@@ -1,0 +1,4 @@
+/* why */
+.hx-why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hx-why div{background:var(--hx-card);border:1px solid var(--hx-line);border-radius:20px;padding:22px}
+.hx-why span{font-size:26px}.hx-why b{display:block;margin:10px 0 6px;color:var(--text);font-size:17px}.hx-why p{margin:0;color:var(--hx-mut);font-size:14.5px}

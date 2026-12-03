@@ -1,0 +1,8 @@
+/* ---------- Footer ---------- */
+footer{background:#000;color:#C9C9C5;padding:56px 0 28px;font-size:14.5px}
+.fgrid{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:28px}
+footer h4{font-family:var(--display);font-style:italic;font-weight:800;font-size:20px;color:#fff;margin:0 0 10px}
+footer h4 span{color:var(--yellow)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer a:hover{color:var(--yellow)}
+.fbase{border-top:1px solid #262626;margin-top:36px;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}

@@ -1,0 +1,24 @@
+.pz-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ .pz{border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+ .pz.a{background:linear-gradient(140deg,#FFD400,#F2B100);color:#111}
+ .pz.b{background:#111;color:#fff}
+ .pz .tp{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+ .pz .k{font-weight:900;letter-spacing:.1em;font-size:12.5px;text-transform:uppercase}
+ .pz.b .k{color:#FFD400}
+ .pz h3{font-family:var(--display);font-size:30px;line-height:1.02;margin:6px 0 0}
+ .pz .fr{text-align:right}.pz .fr small{display:block;font-size:12px;font-weight:800;opacity:.75}.pz .fr b{font-family:var(--display);font-size:54px;line-height:.9}
+ .pz .inc{display:flex;flex-wrap:wrap;gap:7px}
+ .pz .inc span{font-size:12.5px;font-weight:800;border-radius:999px;padding:6px 11px;display:inline-flex;gap:6px;align-items:center}
+ .pz.a .inc span{background:rgba(255,255,255,.65)}.pz.b .inc span{background:#222;color:#fff}
+ .pz .inc span::before{content:"✓";color:#E8130F;font-weight:900}.pz.b .inc span::before{color:#FFD400}
+ .pz table{width:100%;border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;font-variant-numeric:tabular-nums}
+ .pz.a table{background:#fff}.pz.b table{background:#1A1A1A}
+ .pz th,.pz td{padding:11px 13px;text-align:left;font-size:14.5px}
+ .pz th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+ .pz.a td{border-top:1px solid #F0EADB}.pz.b td{border-top:1px solid #2A2A2A}
+ .pz td b{color:#E8130F;font-size:16px}.pz.b td b{color:#FFD400;font-size:18px}
+ .pz .nt{font-size:12.5px;opacity:.8;margin:0}
+ .pz .cta{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;border-radius:999px;padding:12px 20px;font-weight:800;text-decoration:none}
+ .pz.a .cta{background:#111;color:#fff}.pz.b .cta{background:#FFD400;color:#111}
+ .pz .flat{display:inline-block;margin-left:6px;background:#E8130F;color:#fff;font-weight:900;font-size:10.5px;letter-spacing:.08em;padding:4px 9px;border-radius:999px;vertical-align:1px}
+ @media (max-width:900px){.pz-g{grid-template-columns:1fr}.pz .fr b{font-size:44px}}

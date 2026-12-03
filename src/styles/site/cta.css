@@ -1,0 +1,7 @@
+/* ---------- CTA ---------- */
+.cta{background:var(--red);color:#fff}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:40px;padding-bottom:40px;flex-wrap:wrap}
+.cta h2{font-family:var(--display);font-weight:800;font-size:clamp(32px,4vw,48px);margin:0;line-height:1}
+.cta p{margin:6px 0 0;color:#FFD9DB}
+.cta .btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-w{background:#fff;color:#000}.btn-w:hover{background:#F1F1F1}

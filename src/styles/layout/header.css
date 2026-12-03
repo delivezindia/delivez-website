@@ -1,0 +1,28 @@
+/* ---------- Header ---------- */
+header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--black);color:#fff}
+.bar{display:flex;align-items:center;gap:20px;height:var(--hdr)}
+.logo{display:flex;flex-direction:column;line-height:.85;flex:none}
+.logo b{font-family:var(--display);font-style:italic;font-weight:900;font-size:34px;letter-spacing:.5px}
+.logo small{font-family:var(--display);font-weight:700;font-size:10.5px;letter-spacing:1.6px;opacity:.85;margin-top:3px}
+.logo small::first-letter{color:var(--yellow)}
+nav.main{display:flex;gap:4px;margin-left:12px;flex:1;min-width:0}
+.nav-btn{display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:6px;font-weight:600;font-size:15px;white-space:nowrap;color:#fff}
+.nav-btn .wm{font-family:var(--display);font-style:italic;font-weight:800;font-size:18px;letter-spacing:.3px}
+.nav-btn .wm span{color:var(--yellow)}
+.nav-btn svg.c{width:14px;height:14px;transition:transform .2s}
+.nav-btn:hover{background:#262626}
+.nav-btn[aria-expanded="true"]{background:var(--yellow);color:#000}
+.nav-btn[aria-expanded="true"] .wm span{color:var(--red)}
+.nav-btn[aria-expanded="true"] svg.c{transform:rotate(180deg)}
+.bar-right{display:flex;align-items:center;gap:10px;flex:none}
+.city{display:flex;align-items:center;gap:8px;border:1px solid #3A3A3A;border-radius:8px;padding:8px 12px;font-weight:600;font-size:14px;color:#fff;background:transparent}
+.city select{background:transparent;color:#fff;border:0;font:inherit;appearance:none;padding-right:4px}
+.city select option{color:#000}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;border-radius:8px;padding:11px 18px;font-size:15px;transition:background .15s}
+.btn svg.i{width:18px;height:18px}
+.btn-y{background:var(--yellow);color:#000}.btn-y:hover{background:var(--yellow-deep)}
+.btn-r{background:var(--red);color:#fff}.btn-r:hover{background:var(--red-deep)}
+.btn-k{background:#000;color:#fff}.btn-k:hover{background:#2a2a2a}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;border-radius:8px;color:#fff}
+.icon-btn:hover{background:#262626}
+.burger{display:none}

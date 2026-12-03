@@ -1,0 +1,8 @@
+/* pricing */
+.hx-pr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;align-items:start}
+.hx-pc{background:linear-gradient(135deg,#FFD400,#F2B100);border-radius:24px;padding:28px;color:#111}
+.hx-pc .big{font-family:var(--display);font-size:72px;line-height:.9;margin:10px 0}
+.hx-tb{width:100%;border-collapse:separate;border-spacing:0;background:var(--hx-card);border:1px solid var(--hx-line);border-radius:18px;overflow:hidden;font-variant-numeric:tabular-nums}
+.hx-tb th,.hx-tb td{padding:13px 14px;text-align:left;border-bottom:1px solid var(--hx-line);font-size:14.5px;color:var(--text)}
+.hx-tb th{background:var(--hx-sf);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--hx-mut)}
+.hx-tb tr:last-child td{border-bottom:0}.hx-tb td b{color:var(--red)}

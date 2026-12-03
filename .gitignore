@@ -1,0 +1,18 @@
+# dependencies (installed with npm ci)
+node_modules/
+
+# build output (created by npm run build)
+.next/
+out/
+
+# environment files with real values: never commit them
+.env
+.env.*
+!.env.example
+
+# generated / local only
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+.claude/

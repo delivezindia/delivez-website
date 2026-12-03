@@ -1,0 +1,22 @@
+header.site{background:rgba(255,241,184,.93)!important;-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);color:#161616!important;border-bottom:1px solid rgba(22,22,22,.08);box-shadow:0 8px 24px -18px rgba(0,0,0,.35)}
+header.site .bar,header.site .bar *,header.site .tnav,header.site .tnav *{color:#161616}
+header.site .tnav{background:rgba(255,228,128,.55)!important;border-color:rgba(22,22,22,.08)!important}
+header.site .bar .wm{color:#161616!important}
+header.site .bar .wm span{color:#E8130F!important}
+header.site .nav-btn:hover,header.site .icon-btn:hover,header.site .tnav a:hover,header.site .tnav button:hover{background:rgba(22,22,22,.07)!important}
+header.site .bar-right select,header.site .bar-right .loc,header.site .bar-right label{border-color:rgba(22,22,22,.22)!important;background:rgba(255,255,255,.55)!important;color:#161616!important}
+header.site .btn-y.quote,header.site .btn-y.quote *{color:#000!important}
+header.site .dz-logo,.drawer .drawer-head .dz-logo,footer .dz-logo{--dzl-ink:#151515}
+.drawer .drawer-head{background:rgba(255,241,184,.96)!important;color:#161616!important}
+.drawer .drawer-head .icon-btn{color:#161616!important}
+footer{background:linear-gradient(180deg,rgba(255,236,150,.32),rgba(255,224,102,.42)),#FFFBEA!important;color:#3B3B37!important;border-top:1px solid rgba(22,22,22,.08)}
+footer h4,footer h4 *{color:#161616!important}
+footer h4 span{color:#E8130F!important}
+footer a,footer p,footer li,footer span{color:#3B3B37}
+footer a:hover{color:#E8130F!important}
+footer .fbase,footer .fbase *{color:#5E5E5A}
+footer .fbase{border-color:rgba(22,22,22,.12)!important}
+footer svg.i,footer .soc a{color:#161616}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) header.site{background:rgba(255,236,160,.9)!important}
+}

@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Delivez — From First Mile to Last Mile</title>
+<meta content="Warehousing, fulfilment and shipping across India on one network. One order, one system, zero hand-offs." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --night:#FFFFFF;
+  --coal:#F7F6F2;
+  --graphite:#F0EEE8;
+  --steel:#E2DFD6;
+  --edge:rgba(20,22,26,.1);
+  --edge-2:rgba(20,22,26,.16);
+  --gold:#FFC21A;
+  --amber:#F29F05;
+  --gold-soft:rgba(255,194,26,.14);
+  --white:#14161A;
+  --mute:rgba(20,22,26,.62);
+  --faint:rgba(20,22,26,.4);
+  --green:#15874A;
+  --blue:#2F6BDB;
+  --orange:#C26A00;
+  --red:#D0343A;
+  --f:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --m:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--white);font-family:var(--f);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:850;letter-spacing:-.03em;line-height:1.02}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- logo ---------- */
+.logo{display:inline-flex;flex-direction:column;text-decoration:none;line-height:1}
+.logo .w{display:flex;align-items:center;gap:6px;font-size:1.72rem;font-weight:850;font-style:italic;
+  letter-spacing:-.04em;font-variation-settings:"wdth" 106}
+.logo .chev{display:flex}
+.logo .chev svg{display:block}
+.logo small{font-size:.58rem;font-weight:700;letter-spacing:.34em;color:var(--mute);margin-top:5px;padding-left:2px}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:70;background:rgba(255,255,255,.86);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--edge)}
+.nav .in{display:flex;align-items:center;gap:30px;height:76px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 18px;padding:0}
+.nav ul a{text-decoration:none;font-size:.9rem;font-weight:600;color:var(--mute);display:inline-flex;align-items:center;gap:6px}
+.nav ul a:hover{color:var(--white)}
+.nav ul a::after{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;
+  transform:rotate(45deg) translateY(-2px);opacity:.7}
+.nav .right{margin-left:auto;display:flex;align-items:center;gap:22px}
+.nav .login{font-size:.9rem;font-weight:600;color:var(--mute);text-decoration:none}
+.nav .login:hover{color:var(--white)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 28px;font-weight:750;
+  font-size:.95rem;text-decoration:none;border:1.6px solid transparent;transition:background .2s,border-color .2s,transform .2s}
+.btn-gold{background:var(--gold);color:#111}
+.btn-gold:hover{background:#FFD34F}
+.btn-ghost{border-color:rgba(255,194,26,.55);color:var(--white)}
+.btn-ghost:hover{background:var(--gold-soft)}
+.btn .play{width:24px;height:24px;border-radius:50%;border:1.6px solid var(--gold);display:grid;place-items:center}
+.btn .play::after{content:"";border-left:7px solid var(--gold);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent;margin-left:2px}
+.arr::after{content:"\2192";font-weight:700}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;padding:46px 0 0}
+.hero::before{content:"";position:absolute;right:-8%;top:-10%;width:900px;height:900px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,194,26,.13),transparent 62%);pointer-events:none}
+.hero .grid{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:30px;align-items:start}
+
+.badge{display:inline-flex;align-items:center;gap:10px;border:1.4px solid rgba(255,194,26,.6);border-radius:999px;
+  padding:7px 16px;font-family:var(--m);font-size:.74rem;font-weight:700;letter-spacing:.08em;color:var(--gold-ink)}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(47,191,113,.2)}
+
+.hero h1{font-size:clamp(2.5rem,5.2vw,4.1rem);margin-top:22px;font-variation-settings:"wdth" 108}
+.hero h1 .g{color:var(--gold-ink)}
+.hero .lede{color:var(--mute);font-size:1.08rem;margin-top:22px;max-width:48ch}
+
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px;max-width:620px}
+.pl .ic{width:44px;height:44px;border-radius:50%;border:1.6px solid var(--gold);display:grid;place-items:center;margin-bottom:12px}
+.pl b{display:block;font-size:.9rem;font-weight:800}
+.pl span{display:block;font-size:.8rem;color:var(--mute);margin-top:4px;line-height:1.4}
+.hero .ctas{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+
+.art{position:relative;min-height:560px}
+.tagline{position:absolute;right:0;top:0;text-align:left;font-size:.86rem;font-weight:500;letter-spacing:.34em;
+  color:var(--white);line-height:2.1;z-index:3}
+.map{position:absolute;left:-4%;top:14px;width:84%}
+.map svg{display:block;width:100%;height:auto}
+.stats{position:absolute;right:0;top:118px;display:grid;gap:10px;width:188px;z-index:3}
+.st{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:center;background:rgba(255,255,255,.84);
+  backdrop-filter:blur(8px);border:1px solid var(--edge-2);border-radius:14px;padding:12px 14px}
+.st b{display:block;font-size:1.12rem;font-weight:850;color:var(--gold-ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.st span{display:block;font-size:.74rem;color:var(--mute);margin-top:1px}
+
+.fleet{position:relative;margin-top:14px}
+.fleet svg{display:block;width:100%;height:auto}
+
+/* ---------- journey ---------- */
+.journey{padding:36px 0 30px;border-top:1px solid var(--edge)}
+.steps{display:grid;grid-template-columns:repeat(8,1fr);gap:0}
+.sp{position:relative;padding-right:22px}
+.sp:not(:last-child)::after{content:"";position:absolute;right:6px;top:26px;width:26px;height:2px;
+  background:linear-gradient(90deg,rgba(255,194,26,.25),var(--gold))}
+.sp:not(:last-child)::before{content:"";position:absolute;right:4px;top:22px;width:8px;height:8px;
+  border-top:2px solid var(--gold);border-right:2px solid var(--gold);transform:rotate(45deg)}
+.sp .ic{width:54px;height:54px;border-radius:50%;border:1.7px solid rgba(255,194,26,.7);display:grid;place-items:center;
+  transition:background .35s,box-shadow .35s,border-color .35s}
+.sp.hot .ic{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 8px rgba(255,194,26,.18)}
+.sp.hot .ic svg{stroke:#111}
+.sp.end .ic{border-color:var(--green)}
+.sp.end.hot .ic{background:var(--green);border-color:var(--green);box-shadow:0 0 0 8px rgba(47,191,113,.2)}
+.sp b{display:block;font-size:.98rem;font-weight:800;margin-top:14px}
+.sp span{display:block;font-size:.82rem;color:var(--mute);margin-top:5px;line-height:1.4}
+.sp .n{display:inline-block;margin-top:8px;font-family:var(--m);font-size:.7rem;font-weight:700;color:var(--gold-ink);
+  font-variant-numeric:tabular-nums;min-height:1em}
+
+.ribbon{position:relative;margin:28px 18px 0;height:34px}
+.ribbon .bar{position:absolute;left:10px;right:10px;top:7px;height:20px;
+  background:linear-gradient(90deg,var(--amber),var(--gold) 50%,var(--amber))}
+.ribbon::before,.ribbon::after{content:"";position:absolute;top:0;border-top:17px solid transparent;border-bottom:17px solid transparent}
+.ribbon::before{left:-8px;border-right:24px solid var(--amber)}
+.ribbon::after{right:-8px;border-left:24px solid var(--amber)}
+.ribbon .txt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--gold);color:#111;
+  font-family:var(--m);font-size:.82rem;font-weight:700;letter-spacing:.24em;padding:5px 22px;white-space:nowrap}
+.ticker{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:.85rem;color:var(--mute);min-height:1.4em}
+.ticker i{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none;animation:blip 1.8s ease-in-out infinite}
+.ticker b{color:var(--white);font-weight:750}
+.ticker code{font-family:var(--m);color:var(--gold-ink);font-size:.8rem}
+@keyframes blip{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ---------- live panel ---------- */
+.live{padding:22px 0 12px}
+.panel{background:linear-gradient(180deg,#F7F6F2,#FFFFFF);border:1px solid var(--edge);border-radius:22px;padding:24px 22px 22px}
+.ph{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.ph h2{font-size:1.36rem;font-weight:800;display:flex;align-items:center;gap:12px;letter-spacing:-.02em}
+.ph h2 i{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(47,191,113,.18)}
+.tabs{margin-left:auto;display:flex;gap:4px;background:var(--graphite);border:1px solid var(--edge);border-radius:14px;padding:4px;
+  flex-wrap:wrap}
+.tab{padding:9px 15px;border-radius:10px;font-size:.84rem;font-weight:650;color:var(--mute);display:inline-flex;align-items:center;gap:8px}
+.tab:hover{color:var(--white)}
+.tab .c{font-family:var(--m);font-size:.7rem;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums}
+.tab[aria-selected="true"]{background:var(--gold-soft);color:var(--gold-ink);box-shadow:inset 0 0 0 1.4px rgba(255,194,26,.7)}
+.tab[aria-selected="true"] .c{color:var(--gold-ink)}
+
+.tscroll{overflow-x:auto;margin-top:18px;border:1px solid var(--edge);border-radius:14px}
+table{width:100%;border-collapse:collapse;min-width:960px}
+thead th{text-align:left;font-family:var(--m);font-size:.68rem;font-weight:700;letter-spacing:.12em;color:var(--faint);
+  padding:13px 16px;border-bottom:1px solid var(--edge);background:rgba(20,22,26,.02);white-space:nowrap}
+tbody td{padding:14px 16px;border-bottom:1px solid var(--edge);font-size:.92rem;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr{transition:background .6s}
+tbody tr.flash{background:rgba(255,194,26,.1)}
+tbody tr.new{background:rgba(47,191,113,.1)}
+.oid{font-family:var(--m);font-size:.84rem;font-weight:700;letter-spacing:.02em}
+.ch{display:flex;align-items:center;gap:12px}
+.ch .cic{width:30px;height:30px;border-radius:9px;background:var(--graphite);border:1px solid var(--edge);display:grid;place-items:center;flex:none}
+.stat{display:inline-flex;align-items:center;gap:9px;border-radius:10px;padding:7px 12px;font-size:.8rem;font-weight:750;
+  border:1px solid}
+.stat .sd{width:8px;height:8px;border-radius:50%}
+.eta{font-variant-numeric:tabular-nums}
+.eta.today{color:var(--gold-ink);font-weight:750}
+.act{color:var(--gold-ink);font-weight:750;font-size:.88rem;display:inline-flex;align-items:center;gap:8px}
+.act:hover{text-decoration:underline;text-underline-offset:4px}
+.empty{text-align:center;color:var(--mute);padding:34px 16px!important}
+
+/* ---------- KPIs ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.kp{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--graphite);
+  border:1px solid var(--edge);border-radius:16px;padding:18px 20px}
+.kp .lb{font-size:.82rem;color:var(--mute)}
+.kp b{display:block;font-size:1.6rem;font-weight:850;letter-spacing:-.03em;margin-top:2px;font-variant-numeric:tabular-nums}
+.kp .dl{text-align:right;font-size:.78rem;color:var(--mute);line-height:1.35}
+.kp .dl em{display:block;font-style:normal;font-weight:800;color:var(--green);font-size:.84rem}
+
+/* ---------- footer strip ---------- */
+.foot{padding:40px 0 46px}
+.foot .in{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.foot .line{flex:1;min-width:180px;display:flex;align-items:center;gap:18px;color:var(--mute);font-size:.95rem}
+.foot .line::before,.foot .line::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--edge-2),transparent)}
+
+/* ---------- tracking drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(20,22,26,0.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:90}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#F7F6F2;border-left:1px solid var(--edge-2);
+  transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);z-index:95;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:flex-start;gap:14px;padding:22px 24px;border-bottom:1px solid var(--edge)}
+.dh .oid{font-size:1rem}
+.dh p{font-size:.84rem;color:var(--mute);margin-top:4px}
+.dh .x{margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--edge-2);display:grid;place-items:center;
+  font-size:1.2rem;line-height:1}
+.dh .x:hover{background:var(--graphite)}
+.db{padding:22px 24px;overflow-y:auto;flex:1}
+.route{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;background:var(--graphite);border:1px solid var(--edge);
+  border-radius:14px;padding:16px 18px}
+.route .c{font-size:.74rem;color:var(--mute)}
+.route b{display:block;font-size:1rem;font-weight:800;margin-top:2px}
+.route .mid{width:44px;height:2px;background:linear-gradient(90deg,var(--gold),var(--amber))}
+.route .r{text-align:right}
+.tl{margin-top:24px;display:grid}
+.tli{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:14px;position:relative;padding-bottom:22px}
+.tli:last-child{padding-bottom:0}
+.tli::before{content:"";position:absolute;left:11px;top:22px;bottom:0;width:2px;background:var(--steel)}
+.tli.done::before{background:var(--gold)}
+.tli:last-child::before{display:none}
+.tli .d{width:24px;height:24px;border-radius:50%;border:2px solid var(--steel);background:var(--night);z-index:2}
+.tli.done .d{background:var(--gold);border-color:var(--gold)}
+.tli.now .d{border-color:var(--gold);box-shadow:0 0 0 5px rgba(255,194,26,.2)}
+.tli b{display:block;font-size:.94rem;font-weight:800}
+.tli.todo b{color:var(--faint)}
+.tli span{display:block;font-size:.8rem;color:var(--mute);margin-top:2px}
+.tli time{font-family:var(--m);font-size:.74rem;color:var(--mute);font-variant-numeric:tabular-nums}
+.df{padding:18px 24px;border-top:1px solid var(--edge);display:flex;gap:10px}
+.df .btn{padding:12px 20px;font-size:.88rem}
+
+@media (max-width:1180px){
+  .nav ul{display:none}
+  .hero .grid{grid-template-columns:1fr}
+  .art{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:18px}
+  .map,.stats,.tagline{position:relative;left:auto;right:auto;top:auto;width:auto}
+  .tagline{grid-column:1 / -1;letter-spacing:.24em}
+  .steps{grid-template-columns:repeat(4,1fr);row-gap:26px}
+  .sp:nth-child(4)::after,.sp:nth-child(4)::before{display:none}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .tabs{margin-left:0}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .nav .in{height:66px;gap:14px}
+  .nav .login{display:none}
+  .pillars{grid-template-columns:repeat(2,1fr)}
+  .art{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr);width:100%}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .sp::after,.sp::before{display:none}
+  .ribbon .txt{font-size:.62rem;letter-spacing:.14em;padding:5px 12px}
+  .kpis{grid-template-columns:1fr}
+  .kp{grid-template-columns:40px minmax(0,1fr) auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+}
+
+.map .map-ph{display:block;width:100%;height:auto;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 78% 76% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 78% 76% at 50% 50%,#000 72%,transparent 100%)}
+@media (min-width:1181px){.map{width:70%;left:-7%;top:20px}}
+.fl-row{position:relative;container-type:inline-size;aspect-ratio:100/13.6;overflow:hidden}
+.fl-row .fl-wh{position:absolute;right:0;bottom:2.2cqw;width:36cqw;height:auto;z-index:1}
+.fl-road{position:absolute;left:0;right:0;bottom:0;height:2.6cqw;z-index:2;border-radius:.6cqw;background:linear-gradient(180deg,#3A3A3A,#1E1E1E 60%,#141414)}
+.fl-road::before{content:"";position:absolute;left:0;right:0;top:50%;height:.22cqw;min-height:2px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,#FFC21A 0 2.4cqw,transparent 2.4cqw 4.2cqw);opacity:.9}
+.fl-road::after{content:"";position:absolute;left:0;right:0;top:0;height:.18cqw;background:rgba(255,255,255,.18)}
+.fl-lane{position:absolute;left:0;bottom:.7cqw;width:66cqw;height:14cqw;z-index:3;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6cqw,#000 calc(100% - 9cqw),transparent calc(100% - .5cqw));mask-image:linear-gradient(90deg,transparent 0,#000 6cqw,#000 calc(100% - 9cqw),transparent calc(100% - .5cqw))}
+.fv{position:absolute;left:0;bottom:0;transform:translateX(66cqw);animation:flGo var(--tc) linear infinite}
+.fv img{display:block;width:100%;height:auto;position:relative;z-index:1;animation:flBob .42s ease-in-out infinite alternate}
+.fv::after{content:"";position:absolute;left:4%;right:4%;bottom:-.35cqw;height:.9cqw;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);z-index:0}
+.fv-dust{position:absolute;right:-3.2cqw;bottom:.8cqw;width:3cqw;height:2.2cqw;z-index:0;background:linear-gradient(90deg,rgba(255,194,26,.75),transparent) 0 0/100% .16cqw no-repeat,linear-gradient(90deg,rgba(255,194,26,.5),transparent) .6cqw .9cqw/80% .16cqw no-repeat,linear-gradient(90deg,rgba(255,194,26,.35),transparent) .2cqw 1.8cqw/90% .16cqw no-repeat;animation:flDust .35s linear infinite}
+.fv-tag{position:absolute;left:50%;bottom:calc(100% + .6cqw);transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:max(10px,.82cqw);line-height:1.25;color:#5b5b55;background:#fff;border:1px solid rgba(20,22,26,.12);border-radius:999px;padding:.35cqw .9cqw;box-shadow:0 6px 16px -10px rgba(0,0,0,.4);z-index:2}
+.fv-tag b{color:#14161A;font-weight:800;margin-right:.4em}
+.fv-tag::before{content:"";display:inline-block;width:.5cqw;height:.5cqw;min-width:6px;min-height:6px;border-radius:50%;background:#FFC21A;margin-right:.45em;vertical-align:.08em;box-shadow:0 0 0 .25cqw rgba(255,194,26,.25)}
+@keyframes flBob{to{transform:translateY(-.16cqw)}}
+@keyframes flDust{50%{opacity:.35;transform:translateX(.6cqw)}}
+@keyframes flGo{0%{transform:translateX(66cqw);animation-timing-function:cubic-bezier(.45,0,.75,.6)}8.8%{transform:translateX(56cqw);animation-timing-function:linear}73.1%{transform:translateX(-30cqw)}100%{transform:translateX(-30cqw)}}
+@media (max-width:700px){.fleet{overflow:hidden}.fl-row{width:190%;margin-left:-62%;aspect-ratio:100/15}.fv-tag{display:none}}
+@media (prefers-reduced-motion:reduce){.fv{animation:none!important;transform:translateX(var(--x))}.fv img,.fv-dust{animation:none!important}.fv-dust{display:none}.fl-lane{mask-image:none;-webkit-mask-image:none}}
+.map .map-ph,.map .map-fx{animation:mapFloat 9s ease-in-out infinite}
+@keyframes mapFloat{50%{transform:translateY(-6px)}}
+.map-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.map-fx .routes path{fill:none;stroke:rgba(255,226,120,.75);stroke-width:2;stroke-dasharray:3 11;stroke-linecap:round;animation:mapDash 1.6s linear infinite}
+@keyframes mapDash{to{stroke-dashoffset:-28}}
+.map-fx .pk{fill:#FFF8D6}
+.map-fx .ring{fill:none;stroke:#FFD43B;stroke-width:2.5}
+.map-fx .core{fill:#FFF3B0}
+@media (prefers-reduced-motion:reduce){.fl-road,.map .map-ph,.map .map-fx,.map-fx .routes path{animation:none!important}.map-fx .pk,.map-fx .ring{display:none}}
+</style>
+<style id="delivez-white">
+:root{
+  --night:#FFFFFF;--bg:#FFFFFF;
+  --coal:#F7F6F2;--p1:#F7F6F2;
+  --graphite:#F0EEE8;--p2:#F0EEE8;
+  --steel:#E2DFD6;--p3:#E2DFD6;
+  --edge:rgba(20,22,26,.1);--line:rgba(20,22,26,.1);
+  --edge-2:rgba(20,22,26,.17);--line2:rgba(20,22,26,.17);
+  --white:#14161A;--tx:#14161A;
+  --mute:rgba(20,22,26,.68);--mu:rgba(20,22,26,.68);
+  --faint:rgba(20,22,26,.48);--fa:rgba(20,22,26,.48);
+  --gold:#FFC21A;--gold-ink:#946300;--amber:#C26A00;--orange:#C26A00;
+  --gold-soft:rgba(255,194,26,.2);--gold-line:rgba(196,140,0,.55);
+  --green:#15874A;--red:#D42A30;--blue:#2F6BDB;
+}
+body{background:#FFFFFF;color:#14161A}
+::selection{background:rgba(255,194,26,.45)}
+</style>
+<style>html,body{overflow:hidden!important}body{margin:0}</style></head>
+<body>
+<nav aria-label="Main" class="nav" style="display:none!important">
+<div class="wrap in">
+<a aria-label="Delivez home" class="logo" href="#">
+<span class="w">Delivez<span aria-hidden="true" class="chev"><svg height="22" viewbox="0 0 30 22" width="30">
+<path d="M2 2l9 9-9 9" fill="none" stroke="#FFC21A" stroke-linejoin="miter" stroke-width="4.6"></path>
+<path d="M14 2l9 9-9 9" fill="none" stroke="#FFC21A" stroke-linejoin="miter" stroke-width="4.6"></path></svg></span></span>
+<small>DELIVERING MORE</small>
+</a>
+<ul>
+<li><a href="#">Products</a></li><li><a href="#">Solutions</a></li><li><a href="#">Industries</a></li>
+<li><a href="#">Resources</a></li><li><a href="#">Company</a></li>
+</ul>
+<div class="right">
+<a class="login" href="#">Log in</a>
+<a class="btn btn-gold arr" href="#demo">Book a demo</a>
+</div>
+</div>
+</nav>
+<header class="hero">
+<div class="wrap grid">
+<div>
+<span class="badge"><i></i>ONE PARTNER. COMPLETE CONTROL.</span>
+<h1>From First Mile<br/>to Last Mile.<br/>All in One. <span class="g">Always Delivez.</span></h1>
+<p class="lede">Warehousing, fulfilment and shipping on one network. One order, one system and one team — nothing changes hands between a pickup and a signature at the door.</p>
+<div class="pillars" id="pillars"></div>
+<div class="ctas">
+<a class="btn btn-gold arr" href="#demo">Talk to our experts</a>
+<a class="btn btn-ghost" href="#journey"><span class="play"></span>See how it works</a>
+</div>
+</div>
+<div class="art">
+<div class="tagline">ONE NETWORK<br/>ZERO HAND-OFFS<br/>EVERY PIN CODE</div>
+<div class="map"><img class="map-ph" src="img/v6/map.webp" alt="Map of India with Delivez hubs in Delhi, Mumbai, Kolkata, Nagpur, Hyderabad, Bengaluru and Chennai connected by line-haul routes" width="960" height="1125"><svg class="map-fx" viewBox="0 0 960 1125" aria-hidden="true"><defs><filter id="mglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g class="routes"><path id="mr0" d="M340 322 Q226 434 176 586"/><path id="mr1" d="M340 322 Q458 455 625 521"/><path id="mr2" d="M340 322 Q341 444 399 553"/><path id="mr3" d="M176 586 Q291 596 399 553"/><path id="mr4" d="M399 553 Q515 564 625 521"/><path id="mr5" d="M176 586 Q266 659 381 683"/><path id="mr6" d="M399 553 Q374 615 381 683"/><path id="mr7" d="M381 683 Q330 734 310 804"/><path id="mr8" d="M381 683 Q389 767 435 840"/><path id="mr9" d="M310 804 Q368 837 435 840"/><path id="mr10" d="M176 586 Q216 711 310 804"/><path id="mr11" d="M625 521 Q491 657 435 840"/></g><g filter="url(#mglow)"><circle r="4.5" class="pk"><animateMotion dur="3.2s" begin="0.00s" repeatCount="indefinite"><mpath href="#mr0"/></animateMotion></circle><circle r="4.5" class="pk"><animateMotion dur="3.9s" begin="3.07s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#mr1"/></animateMotion></circle><circle r="4.5" class="pk"><animateMotion dur="4.6s" begin="2.94s" repeatCount="indefinite"><mpath href="#mr2"/></animateMotion></circle><circle r="4.5" class="pk"><animateMotion dur="5.3s" begin="2.81s" repeatCount="indefinite"><mpath href="#mr3"/></animateMotion></circle><circle r="4.5" class="pk"><animateMotion dur="3.2s" begin="3.08s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#mr4"/></animateMotion></circle><circle r="4.5" class="pk"><animateMotion dur="3.9s" begin="3.65s" repeatCount="indefinite"><mpath href="#mr5"/></animateMotion></circle><circle r="4.5" class="pk"><animateMotion dur="4.6s" begin="4.22s" repeatCount="indefinite"><mpath href="#mr6"/></animateMotion></circle><circle r="4.5" class="pk"><animateMotion dur="5.3s" begin="4.79s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#mr7"/></animateMotion></circle><circle r="4.5" class="pk"><animateMotion dur="3.2s" begin="2.96s" repeatCount="indefinite"><mpath href="#mr8"/></animateMotion></circle><circle r="4.5" class="pk"><animateMotion dur="3.9s" begin="0.33s" repeatCount="indefinite"><mpath href="#mr9"/></animateMotion></circle><circle r="4.5" class="pk"><animateMotion dur="4.6s" begin="0.90s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#mr10"/></animateMotion></circle><circle r="4.5" class="pk"><animateMotion dur="5.3s" begin="1.47s" repeatCount="indefinite"><mpath href="#mr11"/></animateMotion></circle><g transform="translate(340 322)"><circle class="ring" r="8"><animate attributeName="r" values="8;34" dur="2.4s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="opacity" values=".85;0" dur="2.4s" begin="0.0s" repeatCount="indefinite"/></circle><circle class="core" r="7"><animate attributeName="r" values="6;9;6" dur="1.8s" begin="0.0s" repeatCount="indefinite"/></circle></g><g transform="translate(176 586)"><circle class="ring" r="8"><animate attributeName="r" values="8;34" dur="2.4s" begin="0.3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".85;0" dur="2.4s" begin="0.3s" repeatCount="indefinite"/></circle><circle class="core" r="7"><animate attributeName="r" values="6;9;6" dur="1.8s" begin="0.2s" repeatCount="indefinite"/></circle></g><g transform="translate(625 521)"><circle class="ring" r="8"><animate attributeName="r" values="8;34" dur="2.4s" begin="0.7s" repeatCount="indefinite"/><animate attributeName="opacity" values=".85;0" dur="2.4s" begin="0.7s" repeatCount="indefinite"/></circle><circle class="core" r="7"><animate attributeName="r" values="6;9;6" dur="1.8s" begin="0.5s" repeatCount="indefinite"/></circle></g><g transform="translate(399 553)"><circle class="ring" r="8"><animate attributeName="r" values="8;34" dur="2.4s" begin="1.0s" repeatCount="indefinite"/><animate attributeName="opacity" values=".85;0" dur="2.4s" begin="1.0s" repeatCount="indefinite"/></circle><circle class="core" r="7"><animate attributeName="r" values="6;9;6" dur="1.8s" begin="0.8s" repeatCount="indefinite"/></circle></g><g transform="translate(381 683)"><circle class="ring" r="8"><animate attributeName="r" values="8;34" dur="2.4s" begin="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".85;0" dur="2.4s" begin="1.4s" repeatCount="indefinite"/></circle><circle class="core" r="7"><animate attributeName="r" values="6;9;6" dur="1.8s" begin="1.0s" repeatCount="indefinite"/></circle></g><g transform="translate(310 804)"><circle class="ring" r="8"><animate attributeName="r" values="8;34" dur="2.4s" begin="1.7s" repeatCount="indefinite"/><animate attributeName="opacity" values=".85;0" dur="2.4s" begin="1.7s" repeatCount="indefinite"/></circle><circle class="core" r="7"><animate attributeName="r" values="6;9;6" dur="1.8s" begin="1.2s" repeatCount="indefinite"/></circle></g><g transform="translate(435 840)"><circle class="ring" r="8"><animate attributeName="r" values="8;34" dur="2.4s" begin="2.0s" repeatCount="indefinite"/><animate attributeName="opacity" values=".85;0" dur="2.4s" begin="2.0s" repeatCount="indefinite"/></circle><circle class="core" r="7"><animate attributeName="r" values="6;9;6" dur="1.8s" begin="1.5s" repeatCount="indefinite"/></circle></g></g></svg><svg aria-hidden="true" id="map" viewbox="0 0 560 640" style="display:none"></svg></div>
+<div class="stats" id="stats"></div>
+</div>
+</div>
+<div class="wrap fleet"><div class="fl-row" role="img" aria-label="The Delivez fleet leaving the warehouse in turn: line-haul truck, mini truck, 3-wheeler, e-loader and scooter"><img class="fl-wh" src="img/v6/wh.webp" alt="Delivez fulfilment warehouse"><i class="fl-road"></i><div class="fl-lane" style="--tc:14.61s"><span class="fv fv-truck" style="width:24.4cqw;--x:56.1cqw;animation-delay:-7.50s"><em class="fv-tag"><b>Line haul</b>Hub to hub</em><img src="img/v6/truck.webp" alt="Delivez line-haul container truck"><i class="fv-dust"></i></span><span class="fv fv-mini" style="width:16.3cqw;--x:36.6cqw;animation-delay:-3.82s"><em class="fv-tag"><b>Mid mile</b>City to city</em><img src="img/v6/mini.webp" alt="Delivez mini truck"><i class="fv-dust"></i></span><span class="fv fv-tw" style="width:9.4cqw;--x:24.0cqw;animation-delay:-1.06s"><em class="fv-tag"><b>Hyperlocal</b>Store to door</em><img src="img/v6/tw.webp" alt="Delivez 3-wheeler cargo truck"><i class="fv-dust"></i></span><span class="fv fv-el" style="width:9.0cqw;--x:11.8cqw;animation-delay:0.92s"><em class="fv-tag"><b>Bulk last mile</b>Heavy drops</em><img src="img/v6/el.webp" alt="Delivez e-loader"><i class="fv-dust"></i></span><span class="fv fv-sc" style="width:6.6cqw;--x:2.0cqw;animation-delay:2.85s"><em class="fv-tag"><b>Last mile</b>In 30 minutes</em><img src="img/v6/sc.webp" alt="Delivez rider on an electric scooter"><i class="fv-dust"></i></span></div></div><svg aria-hidden="true" id="fleet" viewbox="0 0 1260 150" style="display:none"></svg></div>
+</header>
+<section aria-labelledby="jh" class="journey" id="journey">
+<div class="wrap">
+<h2 class="sr" id="jh">How an order moves through Delivez</h2>
+<ol class="steps" id="steps" style="list-style:none;margin:0;padding:0"></ol>
+<div aria-hidden="true" class="ribbon"><span class="bar"></span><span class="txt">ONE ORDER  •  ONE SYSTEM  •  ZERO HAND-OFFS</span></div>
+<p aria-live="polite" class="ticker" id="ticker"><i></i><span>Watching the network for movement…</span></p>
+</div>
+</section>
+<section aria-labelledby="lh" class="live">
+<div class="wrap">
+<div class="panel">
+<div class="ph">
+<h2 id="lh"><i></i>Live shipments across the network</h2>
+<div aria-label="Filter shipments by status" class="tabs" id="tabs" role="tablist"></div>
+</div>
+<div class="tscroll">
+<table aria-describedby="lh">
+<thead><tr>
+<th scope="col">ORDER ID</th><th scope="col">CUSTOMER / CHANNEL</th><th scope="col">ORIGIN</th>
+<th scope="col">DESTINATION</th><th scope="col">CURRENT STATUS</th><th scope="col">EST. DELIVERY</th>
+<th scope="col">ACTIONS</th>
+</tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<div class="kpis" id="kpis"></div>
+</div>
+</div>
+</section>
+<footer class="foot" id="demo" style="display:none!important">
+<div class="wrap in">
+<a aria-label="Delivez home" class="logo" href="#">
+<span class="w">Delivez<span aria-hidden="true" class="chev"><svg height="22" viewbox="0 0 30 22" width="30">
+<path d="M2 2l9 9-9 9" fill="none" stroke="#FFC21A" stroke-width="4.6"></path>
+<path d="M14 2l9 9-9 9" fill="none" stroke="#FFC21A" stroke-width="4.6"></path></svg></span></span>
+<small>DELIVERING MORE</small>
+</a>
+<span class="line">One network. Every possibility.</span>
+<a class="btn btn-gold arr" href="#">Power your growth with Delivez</a>
+</div>
+</footer>
+<div class="scrim" id="scrim"></div>
+<aside aria-hidden="true" aria-labelledby="dTitle" aria-modal="true" class="drawer" id="drawer" role="dialog">
+<div class="dh">
+<div><span class="oid" id="dTitle">—</span><p id="dSub">—</p></div>
+<button aria-label="Close tracking" class="x" id="dClose" type="button">×</button>
+</div>
+<div class="db">
+<div class="route" id="dRoute"></div>
+<div class="tl" id="dTl"></div>
+</div>
+<div class="df">
+<a class="btn btn-gold" href="#" id="dPrimary">Share tracking link</a>
+<button class="btn btn-ghost" id="dClose2" type="button">Close</button>
+</div>
+</aside>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i);};
+var GOLD='#FFC21A', AMBER='#F29F05', GREEN='#15874A', BLUE='#2F6BDB', ORANGE='#C26A00', WHITE='#14161A';
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function svgIco(d,col,s,sw){
+  return '<svg width="'+(s||22)+'" height="'+(s||22)+'" viewBox="0 0 24 24" fill="none" stroke="'+(col||GOLD)
+   +'" stroke-width="'+(sw||1.8)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+}
+var I={
+ cube:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+ share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/>',
+ shield:'<path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/>',
+ bars:'<path d="M5 20V12M10 20V7M15 20v-5M20 20V4"/>',
+ cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 11.4a1.5 1.5 0 0 0 1.5 1.1h8.8a1.5 1.5 0 0 0 1.4-1.1L21 7H6"/>',
+ store:'<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18M9 20v-6h6v6"/>',
+ whse:'<path d="M3 20V9l9-5 9 5v11"/><path d="M7 20v-7h10v7M7 16h10"/>',
+ box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10M7.5 5l9 4"/>',
+ van:'<path d="M2 7h11v9H2z"/><path d="M13 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="1.8"/><circle cx="16.5" cy="18" r="1.8"/>',
+ truck:'<path d="M1 6h14v10H1z"/><path d="M15 9h4l3 3.5V16h-7z"/><circle cx="5" cy="18" r="1.8"/><circle cx="11" cy="18" r="1.8"/><circle cx="18.5" cy="18" r="1.8"/>',
+ bike:'<circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8.5 17h5l3-6h-4M14 5h3l1.5 6"/><path d="M5.5 17l3-6h5"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.5"/>',
+ pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+ users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9.5" r="2.4"/><path d="M16 14.3c2.9.3 5 2.6 5 5.7"/>',
+ layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+ bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+ building:'<path d="M4 21V5l8-3v19M12 21V8l8 3v10"/><path d="M7 9h2M7 13h2M7 17h2M15 14h2M15 18h2"/>',
+ grid:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>'
+};
+
+/* ================= hero pillars ================= */
+$('pillars').innerHTML=[
+ [I.cube,'One platform','Plan, fulfil, ship and track end to end'],
+ [I.share,'Zero hand-offs','One team from pickup to the door'],
+ [I.shield,'Higher reliability','Fewer delays and one record to check'],
+ [I.bars,'Lower total cost','Fuller vehicles and shorter routes']
+].map(function(p){
+  return '<div class="pl"><span class="ic">'+svgIco(p[0],GOLD,21)+'</span><b>'+p[1]+'</b><span>'+p[2]+'</span></div>';
+}).join('');
+
+/* ================= hero stats (count up once) ================= */
+var STATS=[
+ {v:12000,suf:'+',grp:1,lb:'Pin codes served',ic:I.building},
+ {v:200,suf:'+',lb:'Fulfilment centres',ic:I.whse},
+ {v:2500,suf:'+',grp:1,lb:'Line haul vehicles',ic:I.truck},
+ {v:5000,suf:'+',grp:1,lb:'Last mile partners',ic:I.users},
+ {v:99.5,suf:'%',dp:1,lb:'On-time delivery',ic:I.clock}
+];
+$('stats').innerHTML=STATS.map(function(s,i){
+  return '<div class="st"><span>'+svgIco(s.ic,GOLD,28,1.6)+'</span><span><b id="sv'+i+'">0</b><span>'+s.lb+'</span></span></div>';
+}).join('');
+function fmtN(v,s){
+  if(s.dp) return v.toFixed(s.dp);
+  return s.grp ? Math.round(v).toLocaleString('en-IN') : String(Math.round(v));
+}
+function countUp(){
+  STATS.forEach(function(s,i){
+    var el=$('sv'+i);
+    if(reduce){ el.textContent=fmtN(s.v,s)+s.suf; return; }
+    var t0=null, dur=1400+i*120;
+    function step(ts){
+      if(t0===null) t0=ts;
+      var p=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-p,3);
+      el.textContent=fmtN(s.v*e,s)+(p===1?s.suf:'');
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+countUp();
+
+/* ================= India network map ================= */
+var LON0=67.4, LAT0=37.4, K=19.4;
+function px(lon){ return (lon-LON0)*K + 20; }
+function py(lat){ return (LAT0-lat)*K + 14; }
+function poly(pts){
+  return pts.map(function(p,i){ return (i?'L':'M')+px(p[0]).toFixed(1)+' '+py(p[1]).toFixed(1); }).join('')+'Z';
+}
+/* six regional outlines that together make the country */
+var REGIONS=[
+ [[74,36],[76.5,35.6],[78.5,34.6],[80.2,30.4],[81,28.8],[78.6,27.4],[76.6,27.9],[74.6,30.6],[74,32]],
+ [[74.6,30.6],[76.6,27.9],[77.6,26.4],[77,24.2],[76.4,22.3],[78,21.6],[80.6,20.6],[80.4,19.5],[78,18],[76,16.6],
+  [74,15.9],[73.5,16.6],[72.8,19],[72.7,20.5],[72.2,22.5],[70,22.5],[69,22.3],[68.5,23.5],[68.2,24],[70,25.2],
+  [70.6,26.6],[72,27.6],[73.6,29]],
+ [[77.6,26.4],[78.6,27.4],[81,28.8],[84,27],[84.6,24],[83.6,21.6],[80.6,20.6],[78,21.6],[76.4,22.3],[77,24.2]],
+ [[84,27],[88,27.5],[88.8,26.6],[88.2,25.3],[89,24.5],[89.2,22.6],[88.2,21.7],[87,21.5],[86,20.5],[85,19.8],
+  [84,18],[83.6,21.6],[84.6,24]],
+ [[83.6,21.6],[84,18],[82,17],[80.6,16],[80.3,15.5],[80.1,13.5],[79.9,12],[79.8,10.3],[78.9,9.2],[77.5,8.1],
+  [76.5,9],[75.8,11.5],[74.8,13],[74,15],[74,15.9],[76,16.6],[78,18],[80.4,19.5],[80.6,20.6]],
+ [[88.8,26.6],[89,27.9],[92,27.5],[94,27.9],[96,27.6],[97,28.3],[97,24],[94,23.5],[92.5,22],[92.8,21],
+  [91.5,22.8],[90,24.5],[89.2,25.3],[88.2,25.3]]
+];
+var HUBS={
+ DEL:[77.2,28.6,'Delhi',1], BOM:[72.9,19.1,'Mumbai',1], BLR:[77.6,13.0,'Bengaluru',1], MAA:[80.3,13.1,'Chennai',1],
+ CCU:[88.4,22.6,'Kolkata',1], HYD:[78.5,17.4,'Hyderabad',1], NAG:[79.1,21.1,'Nagpur',1], AMD:[72.6,23.0,'Ahmedabad',0],
+ PNQ:[73.9,18.5,'Pune',0], LKO:[80.9,26.8,'Lucknow',0], JAI:[75.8,26.9,'Jaipur',0], GAU:[91.7,26.1,'Guwahati',0],
+ COK:[76.3,10.0,'Kochi',0], BBI:[85.8,20.3,'Bhubaneswar',0], IDR:[75.9,22.7,'Indore',0], PAT:[85.1,25.6,'Patna',0],
+ IXC:[76.8,30.7,'Chandigarh',0], CJB:[76.96,11.0,'Coimbatore',0]
+};
+var LINKS=[['DEL','NAG'],['NAG','BLR'],['NAG','CCU'],['NAG','BOM'],['NAG','HYD'],['DEL','BOM'],['DEL','LKO'],['LKO','PAT'],
+ ['PAT','CCU'],['CCU','GAU'],['CCU','BBI'],['BBI','HYD'],['HYD','BLR'],['BLR','MAA'],['BLR','COK'],['BLR','CJB'],
+ ['BOM','PNQ'],['PNQ','BLR'],['BOM','AMD'],['AMD','JAI'],['JAI','DEL'],['DEL','IXC'],['IDR','NAG'],['AMD','IDR'],['MAA','HYD']];
+
+function arc(a,b,bend){
+  var x1=px(a[0]),y1=py(a[1]),x2=px(b[0]),y2=py(b[1]);
+  var mx=(x1+x2)/2+(y2-y1)*bend, my=(y1+y2)/2-(x2-x1)*bend;
+  return 'M'+x1.toFixed(1)+' '+y1.toFixed(1)+'Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+x2.toFixed(1)+' '+y2.toFixed(1);
+}
+(function(){
+  var g='<defs><radialGradient id="hubGlow"><stop offset="0" stop-color="'+GOLD+'" stop-opacity=".75"/>'
+   +'<stop offset="1" stop-color="'+GOLD+'" stop-opacity="0"/></radialGradient></defs>';
+  REGIONS.forEach(function(r){
+    g+='<path d="'+poly(r)+'" fill="#F1EFE8" stroke="rgba(255,194,26,.3)" stroke-width="1" stroke-linejoin="round"/>';
+  });
+  g+='<g id="links">'+LINKS.map(function(l,i){
+    return '<path id="lk'+i+'" d="'+arc(HUBS[l[0]],HUBS[l[1]],.08)+'" stroke="rgba(255,194,26,.42)" stroke-width="1.3" fill="none"/>';
+  }).join('')+'</g><g id="pulses"></g>';
+  Object.keys(HUBS).forEach(function(k){
+    var h=HUBS[k], x=px(h[0]).toFixed(1), y=py(h[1]).toFixed(1);
+    if(h[3]) g+='<circle cx="'+x+'" cy="'+y+'" r="15" fill="url(#hubGlow)"/>';
+    g+='<circle cx="'+x+'" cy="'+y+'" r="'+(h[3]?4.2:2.8)+'" fill="'+(h[3]?GOLD:'#E0A800')+'"/>';
+    if(h[3]) g+='<text x="'+(+x+8)+'" y="'+(+y-7)+'" font-family="Archivo,sans-serif" font-size="10.5" font-weight="700" fill="rgba(20,22,26,.8)">'+h[2]+'</text>';
+  });
+  $('map').innerHTML=g;
+
+  /* travelling pulses along a subset of links */
+  var pg=document.getElementById('pulses');
+  var chosen=[0,1,2,3,5,9,13,16,18,21];
+  pg.innerHTML=chosen.map(function(){ return '<circle r="2.6" fill="#C48C00"/>'; }).join('');
+  var dots=[].slice.call(pg.querySelectorAll('circle'));
+  var paths=chosen.map(function(i){ return document.getElementById('lk'+i); });
+  var lens=paths.map(function(p){ return p && p.getTotalLength ? p.getTotalLength() : 0; });
+  if(reduce || !lens[0]) { dots.forEach(function(d){ d.setAttribute('opacity','0'); }); return; }
+  function tick(ts){
+    paths.forEach(function(p,i){
+      var t=((ts/3400)+i*0.13)%1, pt=p.getPointAtLength(lens[i]*t);
+      dots[i].setAttribute('cx',pt.x.toFixed(1)); dots[i].setAttribute('cy',pt.y.toFixed(1));
+      dots[i].setAttribute('opacity',Math.sin(t*Math.PI).toFixed(2));
+    });
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+
+/* ================= fleet strip ================= */
+(function(){
+  var g='<rect width="1260" height="150" fill="none"/>'
+   +'<rect x="0" y="126" width="1260" height="2" fill="rgba(255,194,26,.25)"/>'
+   +'<ellipse cx="640" cy="130" rx="620" ry="14" fill="rgba(255,194,26,.07)"/>';
+  function wheel(x,y,r){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#0A0B0E" stroke="#3A3F4A" stroke-width="3"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*.38)+'" fill="#555C68"/>'; }
+  /* line haul truck */
+  g+='<rect x="380" y="28" width="330" height="86" rx="6" fill="#111318" stroke="#2A2F38" stroke-width="2"/>'
+   +'<text x="545" y="84" text-anchor="middle" font-family="Archivo,sans-serif" font-size="34" font-weight="850" font-style="italic" fill="#F6F4EE" letter-spacing="-1">Delivez</text>'
+   +'<path d="M646 58l12 12-12 12M662 58l12 12-12 12" stroke="'+GOLD+'" stroke-width="5" fill="none"/>'
+   +'<rect x="380" y="104" width="330" height="6" fill="'+GOLD+'"/>'
+   +'<path d="M712 50h58l34 28v36h-92z" fill="#15171C" stroke="#2A2F38" stroke-width="2"/>'
+   +'<path d="M722 58h40l24 20h-64z" fill="#2B3440" opacity=".9"/>'
+   +'<rect x="792" y="92" width="14" height="8" rx="2" fill="#FFE9A8"/>'
+   + wheel(430,118,13)+wheel(470,118,13)+wheel(640,118,13)+wheel(680,118,13)+wheel(770,118,13);
+  /* mid mile van */
+  g+='<rect x="860" y="60" width="140" height="56" rx="7" fill="'+GOLD+'"/>'
+   +'<path d="M1000 72h28l20 20v24h-48z" fill="'+AMBER+'"/>'
+   +'<path d="M1006 78h18l14 14h-32z" fill="#2B3440"/>'
+   +'<text x="930" y="94" text-anchor="middle" font-family="Archivo,sans-serif" font-size="17" font-weight="850" font-style="italic" fill="#111">Delivez</text>'
+   + wheel(890,118,11)+wheel(1018,118,11);
+  /* three-wheeler */
+  g+='<path d="M1076 116V82a16 16 0 0 1 16-16h40l16 22v28z" fill="'+GOLD+'"/>'
+   +'<path d="M1100 72h28l12 16h-40z" fill="#2B3440"/>'
+   + wheel(1094,118,10)+wheel(1142,118,10);
+  /* scooter with rider */
+  g+='<circle cx="1206" cy="54" r="10" fill="'+GOLD+'"/>'
+   +'<path d="M1196 66h18l6 24h-24z" fill="#1C1F26"/>'
+   +'<rect x="1186" y="70" width="18" height="16" rx="3" fill="'+GOLD+'"/>'
+   +'<path d="M1182 108h52l-8-18h-26z" fill="#1C1F26" stroke="'+GOLD+'" stroke-width="2"/>'
+   + wheel(1188,118,9)+wheel(1232,118,9);
+  /* warehouse edge on the left */
+  g+='<path d="M0 22h330v104H0z" fill="#ECE9E1"/>'
+   +'<path d="M0 22h330" stroke="rgba(255,194,26,.35)" stroke-width="2"/>';
+  for(var i=0;i<5;i++){
+    var lit=(i===1||i===3);
+    g+='<rect x="'+(18+i*62)+'" y="54" width="46" height="72" rx="2" fill="'+(lit?'#FFD76B':'#D6D1C6')+'" opacity="'+(lit?.85:1)+'"/>';
+    if(lit) g+='<rect x="'+(8+i*62)+'" y="118" width="66" height="10" fill="rgba(255,215,107,.28)"/>';
+  }
+  $('fleet').innerHTML=g;
+})();
+
+/* ================= journey ================= */
+var STEPS=[
+ [I.cart,'Your order','From your store, marketplace or ERP'],
+ [I.store,'First mile','Pickup from seller or supplier'],
+ [I.whse,'Warehousing','Inbound, storage and inventory'],
+ [I.box,'Fulfilment','Pick, pack, label and prepare'],
+ [I.van,'Middle mile','Inter-city and regional transport'],
+ [I.truck,'Line haul','Long distance across the network'],
+ [I.bike,'Last mile','Delivery to your customer'],
+ [I.check,'Delivered','Live tracking and proof of delivery']
+];
+$('steps').innerHTML=STEPS.map(function(s,i){
+  var end=(i===STEPS.length-1);
+  return '<li class="sp'+(end?' end':'')+'" id="st'+i+'">'
+   +'<span class="ic">'+svgIco(s[0], end?GREEN:GOLD, 24)+'</span>'
+   +'<b>'+s[1]+'</b><span>'+s[2]+'</span><span class="n" id="sn'+i+'"></span></li>';
+}).join('');
+
+/* ================= live shipments ================= */
+var STATUSES=[
+ {k:'first',   lb:'First Mile',       col:BLUE,   ic:I.store, step:1},
+ {k:'whse',    lb:'In Warehouse',     col:'#4B5563',  ic:I.whse,  step:2},
+ {k:'haul',    lb:'Line Haul',        col:'#6A55D0', ic:I.truck, step:5},
+ {k:'transit', lb:'In Transit',       col:GOLD,   ic:I.van,   step:4},
+ {k:'out',     lb:'Out for Delivery', col:ORANGE, ic:I.bike,  step:6},
+ {k:'done',    lb:'Delivered',        col:GREEN,  ic:I.check, step:7}
+];
+var TABS=[{k:'all',lb:'All shipments'},{k:'first',lb:'First Mile'},{k:'whse',lb:'In Warehouse'},
+          {k:'transit',lb:'In Transit'},{k:'out',lb:'Out for Delivery'},{k:'done',lb:'Delivered'}];
+var CHANNELS=[['Amazon',I.bag],['Shopify',I.bag],['Direct (D2C)',I.cube],['B2B',I.building],
+              ['Marketplace',I.cart],['Retail stores',I.store],['WooCommerce',I.bag],['ERP',I.grid]];
+var CITIES=[['Bengaluru','KA'],['Mumbai','MH'],['Delhi','DL'],['Pune','MH'],['Chennai','TN'],['Hyderabad','TG'],
+            ['Kolkata','WB'],['Ahmedabad','GJ'],['Jaipur','RJ'],['Lucknow','UP'],['Kochi','KL'],['Guwahati','AS'],
+            ['Indore','MP'],['Nagpur','MH'],['Coimbatore','TN'],['Bhubaneswar','OD']];
+
+var seed=48213;
+function rnd(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }
+function pick(a){ return a[Math.floor(rnd()*a.length)]; }
+
+var nextId=124578;
+var ships=[];
+function makeShip(stage){
+  var o=pick(CITIES), d=pick(CITIES);
+  while(d[0]===o[0]) d=pick(CITIES);
+  var s={id:'DVZ'+(nextId++), ch:pick(CHANNELS), o:o, d:d, st:stage, hist:[]};
+  var now=Date.now();
+  for(var i=0;i<=stage;i++) s.hist.push(now-(stage-i)*3.6e6*(3+rnd()*4));
+  return s;
+}
+/* opening board mirrors the concept: one in each state */
+[3,1,4,2,5,0,3,1,4,2,0,5].forEach(function(st){ ships.push(makeShip(st)); });
+
+var TODAY=new Date();
+var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function dayStr(offset){
+  var d=new Date(TODAY.getTime()+offset*864e5);
+  return d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear();
+}
+function eta(s){
+  var k=STATUSES[s.st].k;
+  if(k==='done') return {t:dayStr(-1-(s.id.charCodeAt(s.id.length-1)%2)),cls:''};
+  if(k==='out') return {t:'Today',cls:'today'};
+  if(k==='transit') return {t:dayStr(1),cls:''};
+  if(k==='haul') return {t:dayStr(2),cls:''};
+  if(k==='whse') return {t:dayStr(2),cls:''};
+  return {t:dayStr(3),cls:''};
+}
+
+var filter='all', flashId=null, newId=null;
+function counts(){
+  var c={all:ships.length};
+  STATUSES.forEach(function(s){ c[s.k]=0; });
+  ships.forEach(function(s){ c[STATUSES[s.st].k]++; });
+  /* line haul shows under In Transit on the tabs */
+  c.transit+=c.haul;
+  return c;
+}
+function renderTabs(){
+  var c=counts();
+  $('tabs').innerHTML=TABS.map(function(t){
+    return '<button class="tab" type="button" role="tab" data-k="'+t.k+'" aria-selected="'+(filter===t.k)+'">'
+     +t.lb+'<span class="c">'+c[t.k]+'</span></button>';
+  }).join('');
+}
+function matches(s){
+  if(filter==='all') return true;
+  var k=STATUSES[s.st].k;
+  if(filter==='transit') return k==='transit'||k==='haul';
+  return k===filter;
+}
+function renderRows(){
+  var list=ships.filter(matches);
+  if(!list.length){
+    $('rows').innerHTML='<tr><td class="empty" colspan="7">No shipments at this stage right now. Pick another stage or view all shipments.</td></tr>';
+    return;
+  }
+  $('rows').innerHTML=list.map(function(s){
+    var st=STATUSES[s.st], e=eta(s), done=st.k==='done';
+    var cls = s.id===newId ? 'new' : (s.id===flashId ? 'flash' : '');
+    return '<tr class="'+cls+'" data-id="'+s.id+'">'
+     +'<td><span class="oid">'+s.id+'</span></td>'
+     +'<td><span class="ch"><span class="cic">'+svgIco(s.ch[1],GOLD,16,1.9)+'</span>'+s.ch[0]+'</span></td>'
+     +'<td>'+s.o[0]+', '+s.o[1]+'</td>'
+     +'<td>'+s.d[0]+', '+s.d[1]+'</td>'
+     +'<td><span class="stat" style="color:'+st.col+';border-color:'+st.col+'55;background:'+st.col+'14">'
+     +  '<span class="sd" style="background:'+st.col+'"></span>'+st.lb+'</span></td>'
+     +'<td><span class="eta '+e.cls+'">'+e.t+'</span></td>'
+     +'<td><button class="act" type="button" data-track="'+s.id+'">'+(done?'View POD':'Track')+' <span aria-hidden="true">&rarr;</span></button></td>'
+     +'</tr>';
+  }).join('');
+}
+$('tabs').addEventListener('click',function(e){
+  var b=e.target.closest('.tab'); if(!b) return;
+  filter=b.dataset.k; renderTabs(); renderRows();
+});
+$('tabs').addEventListener('keydown',function(e){
+  if(e.key!=='ArrowRight' && e.key!=='ArrowLeft') return;
+  var i=TABS.findIndex(function(t){return t.k===filter;});
+  i=(i+(e.key==='ArrowRight'?1:-1)+TABS.length)%TABS.length;
+  filter=TABS[i].k; renderTabs(); renderRows();
+  var nb=$('tabs').querySelector('[data-k="'+filter+'"]'); if(nb) nb.focus();
+});
+
+/* ================= KPIs ================= */
+var KPI={orders:48230, ontime:99.5, inv:3.2, csat:4.9};
+function renderKpis(){
+  $('kpis').innerHTML=[
+   [I.cube,'Total orders',KPI.orders.toLocaleString('en-IN'),'12%','vs last week','kOrders'],
+   [I.truck,'On-time delivery',KPI.ontime.toFixed(1)+'%','0.8%','vs last week','kOn'],
+   [I.whse,'Active inventory',KPI.inv.toFixed(1)+'M units','18%','vs last week','kInv'],
+   [I.users,'Customer rating',KPI.csat.toFixed(1)+' / 5','0.2','vs last quarter','kCs']
+  ].map(function(k){
+    return '<div class="kp"><span>'+svgIco(k[0],GOLD,34,1.5)+'</span>'
+     +'<span><span class="lb">'+k[1]+'</span><b id="'+k[5]+'">'+k[2]+'</b></span>'
+     +'<span class="dl"><em>&uarr; '+k[3]+'</em>'+k[4]+'</span></div>';
+  }).join('');
+}
+
+/* ================= journey sync + ticker ================= */
+var hotTimer=null;
+function lightStep(i, label){
+  STEPS.forEach(function(_,k){ var el=$('st'+k); if(el) el.classList.toggle('hot',k===i); });
+  var n=$('sn'+i); if(n) n.textContent=label||'';
+  clearTimeout(hotTimer);
+  hotTimer=setTimeout(function(){
+    STEPS.forEach(function(_,k){ var el=$('st'+k); if(el) el.classList.remove('hot'); var nn=$('sn'+k); if(nn) nn.textContent=''; });
+  },2600);
+}
+function ticker(html){ $('ticker').innerHTML='<i></i><span>'+html+'</span>'; }
+
+/* ================= simulation ================= */
+function advance(){
+  var open=ships.filter(function(s){ return STATUSES[s.st].k!=='done'; });
+  if(!open.length) return;
+  var s=pick(open);
+  /* line haul only happens on long routes; short ones go warehouse to transit */
+  var next=s.st+1;
+  s.st=next; s.hist.push(Date.now());
+  flashId=s.id; newId=null;
+  var st=STATUSES[s.st];
+  lightStep(st.step, s.id);
+  ticker('<code>'+s.id+'</code> moved to <b>'+st.lb+'</b> &middot; '+s.o[0]+' to '+s.d[0]+' &middot; just now');
+  if(st.k==='done'){ KPI.ontime=Math.min(99.9,KPI.ontime+0.0); }
+  renderTabs(); renderRows();
+  if(drawerId===s.id) openDrawer(s.id);
+}
+function arrive(){
+  /* a new order only arrives once there is a delivered one to retire,
+     and at least one delivered stays on the board so the tab never empties */
+  var delivered=ships.filter(function(s){ return STATUSES[s.st].k==='done'; });
+  if(delivered.length<2){ advance(); return; }
+  var di=ships.lastIndexOf(delivered[delivered.length-1]);
+  ships.splice(di,1);
+  var s=makeShip(0);
+  ships.unshift(s);
+  if(ships.length>12) ships.pop();
+  newId=s.id; flashId=null;
+  KPI.orders+=1;
+  var ko=$('kOrders'); if(ko) ko.textContent=KPI.orders.toLocaleString('en-IN');
+  lightStep(0, s.id);
+  ticker('New order <code>'+s.id+'</code> from <b>'+s.ch[0]+'</b> &middot; '+s.o[0]+' to '+s.d[0]);
+  renderTabs(); renderRows();
+}
+
+/* ================= tracking drawer ================= */
+var drawerId=null, lastFocus=null;
+function fmtTime(ts){
+  var d=new Date(ts);
+  return d.getDate()+' '+MONTHS[d.getMonth()]+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+var TLSTEPS=[
+ ['Picked up','First mile collection from the seller'],
+ ['Received at centre','Counted in and stored'],
+ ['On the line haul','Long-distance leg on the corridor'],
+ ['In transit','Regional transfer to the delivery hub'],
+ ['Out for delivery','With a rider, buyer notified'],
+ ['Delivered','Signed for, photo attached']
+];
+function openDrawer(id){
+  var s=ships.filter(function(x){return x.id===id;})[0]; if(!s) return;
+  drawerId=id;
+  var st=STATUSES[s.st];
+  $('dTitle').textContent=s.id;
+  $('dSub').textContent=s.ch[0]+' · '+st.lb;
+  $('dRoute').innerHTML='<div><span class="c">From</span><b>'+s.o[0]+', '+s.o[1]+'</b></div>'
+   +'<span class="mid" aria-hidden="true"></span>'
+   +'<div class="r"><span class="c">To</span><b>'+s.d[0]+', '+s.d[1]+'</b></div>';
+  $('dTl').innerHTML=TLSTEPS.map(function(t,i){
+    var cls = i<s.st ? 'done' : (i===s.st ? (st.k==='done'?'done':'now') : 'todo');
+    var time = i<=s.st ? fmtTime(s.hist[i]||Date.now()) : '';
+    return '<div class="tli '+cls+'"><span class="d"></span><span><b>'+t[0]+'</b><span>'+t[1]+'</span></span>'
+     +'<time>'+time+'</time></div>';
+  }).join('');
+  $('dPrimary').textContent = st.k==='done' ? 'Download proof of delivery' : 'Share tracking link';
+  if(!$('drawer').classList.contains('on')){
+    lastFocus=document.activeElement;
+    $('drawer').classList.add('on'); $('scrim').classList.add('on');
+    $('drawer').setAttribute('aria-hidden','false');
+    setTimeout(function(){ $('dClose').focus(); },60);
+  }
+}
+function closeDrawer(){
+  drawerId=null;
+  $('drawer').classList.remove('on'); $('scrim').classList.remove('on');
+  $('drawer').setAttribute('aria-hidden','true');
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$('rows').addEventListener('click',function(e){
+  var b=e.target.closest('[data-track]'); if(b) openDrawer(b.dataset.track);
+});
+$('dClose').addEventListener('click',closeDrawer);
+$('dClose2').addEventListener('click',closeDrawer);
+$('scrim').addEventListener('click',closeDrawer);
+document.addEventListener('keydown',function(e){ if(e.key==='Escape' && drawerId) closeDrawer(); });
+
+/* ================= start ================= */
+renderTabs(); renderRows(); renderKpis();
+if(!reduce){
+  var beat=0;
+  setInterval(function(){
+    beat++;
+    /* five advances per arrival: a shipment needs five moves to reach the door */
+    if(beat%6===0) arrive(); else advance();
+  },3400);
+}
+})();
+</script>
+<script>
+/* White theme: brand yellow stays for fills; text and thin lines drawn in yellow switch to deep gold so they stay readable. */
+(function(){
+  var INK='#946300', LINE='#D69600', Y=/^(#ffc21a|rgb\(\s*255\s*,\s*194\s*,\s*26\s*\))$/i;
+  function fix(el){
+    if(!el || el.nodeType!==1 || (el.closest && el.closest('.logo'))) return;
+    var tag=el.tagName.toLowerCase(), f=el.getAttribute('fill'), s=el.getAttribute('stroke');
+    if((tag==='text'||tag==='tspan') && f && Y.test(f.trim())) el.setAttribute('fill',INK);
+    if(s && Y.test(s.trim())) el.setAttribute('stroke',LINE);
+    if(el.style && el.style.color && Y.test(el.style.color.trim())) el.style.color=INK;
+  }
+  function walk(n){ if(!n || n.nodeType!==1) return; fix(n); var all=n.querySelectorAll('*'); for(var i=0;i<all.length;i++) fix(all[i]); }
+  walk(document.body);
+  new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var m=ms[i];
+    if(m.type==='attributes') fix(m.target); else for(var j=0;j<m.addedNodes.length;j++) walk(m.addedNodes[j]); } })
+    .observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','fill','stroke']});
+})();
+</script>
+<script>(function(){var id="dz-homelive";function s(){var h=0;[].forEach.call(document.body.children,function(e){var cs=getComputedStyle(e);if(cs.display==='none'||cs.position==='fixed')return;var r=e.getBoundingClientRect();if(r.height>0)h=Math.max(h,r.bottom+window.scrollY+(parseFloat(cs.marginBottom)||0));});h=Math.ceil(h)+2;parent.postMessage({dzEmbed:id,h:h},'*');}addEventListener('load',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body);setInterval(s,1500);s();})();</script><script>try{if(matchMedia("(prefers-reduced-motion: reduce)").matches){var m=document.querySelector(".map-fx");m&&m.pauseAnimations&&m.pauseAnimations();}}catch(e){}</script></body>
+</html>
